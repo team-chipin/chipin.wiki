@@ -1,1 +1,13 @@
-## Deployment & Configuration Guide
+# Deployment & Configuration Guide
+
+## Technology Stack
+
+## Required Dependencies
+
+## Configuration
+
+## Build Instructions
+
+## Running the Application
+
+## Logging
