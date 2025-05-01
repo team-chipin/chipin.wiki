@@ -200,4 +200,27 @@ you can proceed to run the application using Docker Compose.
      You can adjust this URL based on the value of `CHIPIN_HOST` and the exposed port in `docker-compose.yml`.
  
 
-## Logging
+## Logs
+
+### Backend Logs
+
+Spring Boot logs are enabled by default and printed to the container console.  
+To view them, run:
+
+```bash
+docker-compose logs backend
+```
+
+To stream logs in real-time:
+
+```bash
+docker-compose logs -f backend
+```
+
+### Nginx Logs
+
+Nginx logs can be found inside the container at:
+
+- /var/log/nginx/access.log – access logs
+
+- /var/log/nginx/error.log – error logs
