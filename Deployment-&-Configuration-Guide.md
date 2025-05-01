@@ -14,7 +14,7 @@
 | Containerization     | Docker, Docker Compose                           |
 | Reverse Proxy        | Nginx (bundled into backend image)               |
 | Change Data Capture  | Kafka, Zookeeper, Debezium                       |
-| BOM Management       | keycloak-adapter-bom 22.0.5                      |
+| BOM Management       | keycloak-adapter-bom                             |
 
 ## Required Dependencies
 ### Gradle Dependencies
