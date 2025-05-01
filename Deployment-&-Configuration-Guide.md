@@ -141,6 +141,63 @@ The `source-config.json` file configures Debezium to read changes from the Keycl
 
 ## Build Instructions
 
+Before proceeding with building the application, ensure that you have configured the necessary environment variables and settings as outlined in the **Configuration** section above. This includes setting up the database, Keycloak, Kafka, and Debezium connectors.
+
+### Steps to Build the Application:
+
+1. **Clone the Repository**:
+   If you haven't already, clone the repository to your machine:
+   ```bash
+   git clone https://github.com/team-chipin/chipin.git
+   cd chipin
+   ```
+
+2. **Build the Docker Images**:
+   ```bash
+   docker-compose build
+   ```
+
+3. **Verify the Build**:
+   ```bash
+   docker images
+   ```
+
 ## Running the Application
+
+Once you have built the application as described in the **Build Instructions** section, 
+you can proceed to run the application using Docker Compose.
+
+### Steps to Run the Application:
+
+1. **Start the Services**:
+   To start all services defined in the `docker-compose.yml` file, run the following command:
+   ```bash
+   docker-compose up
+   ```
+
+2. **Verify Kafka Topics**:
+    To ensure Debezium is capturing changes from Keycloak and streaming them to Kafka, you can list the Kafka topics:
+   ```bash
+   docker-compose exec kafka kafka-topics --list --bootstrap-server kafka:9092
+   ```
+
+3. **Access the Services**:
+   Depending on your configuration, you can access the Keycloak admin console and the backend API using the host and port settings defined 
+   in your environment variables.
+
+   - **Keycloak Admin Console**:  
+     If you're running locally and using the default configuration from `docker-compose.yml`, Keycloak will be accessible at:  
+     [http://localhost:8081](http://localhost:8081)  
+     Use the admin credentials defined in the environment:  
+     ```
+     Username: admin
+     Password: opA!Wow
+     ```
+
+   - **Backend API**:  
+     The backend API will be accessible at:  
+     [http://localhost:8080](http://localhost:8080)  
+     You can adjust this URL based on the value of `CHIPIN_HOST` and the exposed port in `docker-compose.yml`.
+ 
 
 ## Logging
